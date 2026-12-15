@@ -1,8 +1,8 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { WARNA } from "@/constants/warna";
 
-export default function KartuArtikel({ artikel }) {
+export default function KartuArtikel({ artikel, disukai, onTekanSuka }) {
     const populer = artikel.reactions.likes > 1000;
 
     return (
@@ -47,16 +47,25 @@ export default function KartuArtikel({ artikel }) {
 
             {/* Bagian bawah: Jumlah suka & jumlah dilihat */}
             <View style={styles.barisBawah}>
-                <View style={styles.itemStat}>
+                <Pressable
+                    style={styles.itemStat}
+                    onPress={onTekanSuka}
+                    hitSlop={8}
+                >
                     <Ionicons
-                        name="heart-outline"
-                        size={16}
-                        color={WARNA.favorit}
+                        name={disukai ? "heart" : "heart-outline"}
+                        size={18}
+                        color={disukai ? WARNA.favorit : WARNA.teksRedup}
                     />
-                    <Text style={styles.teksStat}>
-                        {artikel.reactions.likes}
+                    <Text
+                        style={[
+                            styles.teksStat,
+                            disukai && styles.teksSukaAktif,
+                        ]}
+                    >
+                        {artikel.reactions.likes + (disukai ? 1 : 0)}
                     </Text>
-                </View>
+                </Pressable>
                 <View style={styles.itemStat}>
                     <Ionicons
                         name="eye-outline"
@@ -152,5 +161,9 @@ const styles = StyleSheet.create({
     teksStat: {
         fontSize: 13,
         color: WARNA.teksRedup,
+    },
+    teksSukaAktif: {
+        color: WARNA.favorit,
+        fontWeight: "600",
     },
 });
